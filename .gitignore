@@ -1,0 +1,12 @@
+__pycache__/
+*.so
+*.pkl
+results/*.log
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.bbl
+report/*.fls
+report/*.fdb_latexmk
+report/figures/
