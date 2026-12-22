@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,siunitx,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{../figures/}{figures/}}
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibfont}{\small}
+\setcounter{topnumber}{3}\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.07}\renewcommand{\floatpagefraction}{.8}
+% ---- text ----
+\title{Finding rover faults from the way it drives}
+\author{Peter Metry}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Wheels and motors of a rover wear out slowly, and the first signs are hidden under the changes in current that every slope and rock produces. I trained a small network on simulated healthy driving to predict the current, voltage and speed of each wheel from the other three wheels and the motion of the body. Deviations from that prediction reveal a fault. At 0.22 false alarms per kilometre the network found at least 96\,\% of six types of fault, 71\,\% of the seventh (a seized suspension), and named the right wheel in 96\,\% of cases or more. Simple motor equations found electrical faults sooner and with no training, but missed bearing friction and damaged grousers. Isolation forests, an autoencoder and a current limit were clearly worse at the same false-alarm rate.
+\end{abstract}
+
+\section{Problem}
+A rover measures wheel speeds, motor currents and voltages and the motion of its body all the time. An increase in bearing friction shows up in the motor current, but so does a climb. The open challenge is to separate the two early enough to change how the rover is driven.
+
+Labelled faults are rare on real rovers, so the detectors here are trained on healthy driving only. The faults are used for testing.
+
+\section{Simulated rover}
+The simulator produces 21 channels at \SI{10}{Hz}: encoder speed, current and voltage of four wheels, body accelerations and rates, pitch, roll, and the angle of the averaging suspension. A \SI{60}{kg} rover drives at 0.1 to \SI{1}{m/s} over random slopes, rough ground, rocks and patches of sand. Wheel loads follow from the attitude, wheel torque from slope, soil and bumps, and current and voltage from the equations of a DC motor with gearbox. Bearing friction drifts by about 10\,\% in healthy driving, as it would with temperature.
+
+Seven faults act on the physics and not on the signals: growing bearing friction, loss of magnet strength, growing winding resistance, a stuck wheel, damaged grousers, a seized suspension and encoder dropouts. The first three grow over \SI{15}{min}. Each fault is simulated 24 times with 60 to 100\,\% of full severity.
+
+\section{Detectors}
+\paragraph{Cross-wheel network.} On any terrain the four wheels work under related conditions, so three wheels say a lot about the fourth. A causal convolutional network with 32 channels and a memory of \SI{1.4}{s} receives the signals of the other three wheels, the speed of the wheel itself and the body motion. It predicts mean and variance of the current, voltage and relative speed of the wheel, and of the suspension angle. The rover is mirrored so that one network serves all four wheels. The score is the normalised prediction error.
+
+\paragraph{Motor equations.} With healthy constants the voltage must satisfy $V=R\,i+k\,\omega$. The features are the residual of this equation and the difference in current and speed between a wheel and the median of the four.
+
+\paragraph{General-purpose detectors.} An isolation forest~\cite{liu2008} and a dense autoencoder on means and standard deviations of all channels per second, and a limit on the largest current.
+
+Every score is smoothed over \SI{3}{s} and \SI{60}{s}. Its threshold is set on 40 healthy drives so that one false alarm occurs per \SI{5}{km}. The false-alarm rate reported below was then measured on \SI{31.9}{km} of other healthy drives.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{example}
+\caption{Growing bearing friction in the front-right wheel. (a) In the raw currents the fault is hidden for most of the drive. (b) The residual of the network separates the wheel. (c) The alarm comes when 48\,\% of the wear has accumulated.}\label{fig:ex}\end{figure}
+
+\section{Results}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{detection}
+\caption{Share of 24 faults detected, and the median distance driven between the start of the fault and the alarm where at least half were found.}\label{fig:det}\end{figure}
+
+Fig.~\ref{fig:det} compares the detectors. The network finds all cases of bearing friction, magnet loss, winding resistance, stuck wheels and encoder dropouts, and 23 of 24 cases of damaged grousers. For the three gradual faults the alarm comes when 40\,\%, 15\,\% and 34\,\% of the wear has accumulated (medians).
+
+The motor equations are the better tool for two of them. They detect magnet loss after \SI{21}{m} instead of \SI{82}{m}, and winding resistance after \SI{53}{m} instead of \SI{171}{m}, since these faults break the voltage equation directly. They miss most cases of bearing friction (21\,\% found) and damaged grousers (8\,\%), which change the load of the motor and leave its equation intact. A rover should run both.
+
+The general-purpose detectors suffer from terrain. They learn what a normal second looks like, and a fault that grows slowly stays inside the range that slopes and sand produce in healthy driving.
+
+The seized suspension is the weak point of the network. It is found in 71\,\% of the cases, and the score separates faulty from healthy seconds only slightly better than chance (area under the curve 0.61). The suspension has to be twisted by the ground before a seizure shows at all.
+
+\paragraph{Which fault?} A logistic regression on the residuals, trained on 12 other simulations per fault, names the type of fault correctly in 97.6\,\% of cases. The only confusion is between damaged grousers and the seized suspension. This step does need labelled faults, unlike the detection.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{prognosis}
+\caption{(a) Friction estimated from the network's current residual, as a fraction of the limit. (b) Error of the predicted time at which the limit is reached.}\label{fig:prog}\end{figure}
+
+\paragraph{How long will it last?} A two-state Kalman filter follows the current residual of a wheel with growing friction and extrapolates it to a limit (Fig.~\ref{fig:prog}). Halfway through the life of the bearing the median error of the predicted end is 10\,\% of the life, but one run in ten is off by 28\,\% or more. Before 40\,\% the forecast is of little use, and after that it does not improve steadily, because the residual depends on the terrain as well. The wear in the simulation is linear, which real wear need not be.
+
+\section{Limits}
+The rover, the terrain and the faults come from one simulator that I wrote. The network has therefore seen exactly the kind of healthy driving it is tested on, and the figures should be read as a comparison of methods. Only single faults were simulated. The threshold asks for 0.2 false alarms per kilometre; the methods ended up between 0.16 and 0.35 on the test drives, and the motor equations have the highest rate, so their speed is slightly flattered.
+
+On a real rover the training data would have to come from the first weeks of driving, with a check that the rover is healthy. The code and all results are at \url{https://github.com/petermetry/rover-driving-anomaly}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
