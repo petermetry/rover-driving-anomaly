@@ -1,0 +1,411 @@
+{
+ "detectors": {
+  "current limit": {
+   "false_per_km": 0.18836032116567764,
+   "faults": {
+    "bearing friction": {
+     "detected": 0.20833333333333334,
+     "auc": 0.6402022353927203,
+     "delay_s": 729.0,
+     "delay_m": 361.8025391419152,
+     "severity": 0.7725213557771484,
+     "wheel": null
+    },
+    "magnet loss": {
+     "detected": 0.125,
+     "auc": 0.5726749652777778,
+     "delay_s": 555.0,
+     "delay_m": 293.8102792502135,
+     "severity": 0.52301627051533,
+     "wheel": null
+    },
+    "winding resistance": {
+     "detected": 0.08333333333333333,
+     "auc": 0.5059071222461685,
+     "delay_s": 516.0,
+     "delay_m": 216.57123688097892,
+     "severity": 0.4491108505014002,
+     "wheel": null
+    },
+    "stuck wheel": {
+     "detected": 0.875,
+     "auc": 0.9903887164750959,
+     "delay_s": 314.0,
+     "delay_m": 176.4685792156314,
+     "severity": 0.7634529863015944,
+     "wheel": null
+    },
+    "damaged grousers": {
+     "detected": 0.125,
+     "auc": 0.49897058369252884,
+     "delay_s": 487.0,
+     "delay_m": 253.65859981170297,
+     "severity": 0.8574072334476992,
+     "wheel": null
+    },
+    "seized suspension": {
+     "detected": 0.375,
+     "auc": 0.5441442319204981,
+     "delay_s": 564.0,
+     "delay_m": 303.6137741878416,
+     "severity": 0.719971976926413,
+     "wheel": null
+    },
+    "encoder dropout": {
+     "detected": 0.041666666666666664,
+     "auc": 0.44786875957854405,
+     "delay_s": 923.0,
+     "delay_m": 342.2498767240181,
+     "severity": 0.8488193054486449,
+     "wheel": null
+    }
+   }
+  },
+  "isolation forest": {
+   "false_per_km": 0.15696693430473138,
+   "faults": {
+    "bearing friction": {
+     "detected": 0.041666666666666664,
+     "auc": 0.4999297461685823,
+     "delay_s": 53.0,
+     "delay_m": 13.153210689164695,
+     "severity": 0.04671560550575107,
+     "wheel": null
+    },
+    "magnet loss": {
+     "detected": 0.0,
+     "auc": 0.5305097479645594,
+     "delay_s": null,
+     "delay_m": null,
+     "severity": null,
+     "wheel": null
+    },
+    "winding resistance": {
+     "detected": 0.08333333333333333,
+     "auc": 0.5273841073994253,
+     "delay_s": 872.5,
+     "delay_m": 424.6920305516991,
+     "severity": 0.8284966026277933,
+     "wheel": null
+    },
+    "stuck wheel": {
+     "detected": 0.3333333333333333,
+     "auc": 0.8559785686063218,
+     "delay_s": 723.5,
+     "delay_m": 363.4018034798777,
+     "severity": 0.8142124802675903,
+     "wheel": null
+    },
+    "damaged grousers": {
+     "detected": 0.041666666666666664,
+     "auc": 0.5464883800287357,
+     "delay_s": 484.0,
+     "delay_m": 251.1170253697104,
+     "severity": 0.8574072334476992,
+     "wheel": null
+    },
+    "seized suspension": {
+     "detected": 0.125,
+     "auc": 0.7073474880268199,
+     "delay_s": 780.0,
+     "delay_m": 423.4907235907866,
+     "severity": 0.6797550838186687,
+     "wheel": null
+    },
+    "encoder dropout": {
+     "detected": 0.08333333333333333,
+     "auc": 0.6959020360392719,
+     "delay_s": 714.5,
+     "delay_m": 324.14348189627833,
+     "severity": 0.8125485942488686,
+     "wheel": null
+    }
+   }
+  },
+  "autoencoder": {
+   "false_per_km": 0.21975370802662392,
+   "faults": {
+    "bearing friction": {
+     "detected": 0.08333333333333333,
+     "auc": 0.562237808908046,
+     "delay_s": 479.0,
+     "delay_m": 129.3120304933068,
+     "severity": 0.34482179977868505,
+     "wheel": null
+    },
+    "magnet loss": {
+     "detected": 0.0,
+     "auc": 0.5865242660440613,
+     "delay_s": null,
+     "delay_m": null,
+     "severity": null,
+     "wheel": null
+    },
+    "winding resistance": {
+     "detected": 0.2916666666666667,
+     "auc": 0.5885850796216475,
+     "delay_s": 491.0,
+     "delay_m": 230.631455033304,
+     "severity": 0.4562735992208096,
+     "wheel": null
+    },
+    "stuck wheel": {
+     "detected": 0.75,
+     "auc": 0.985954998204023,
+     "delay_s": 499.5,
+     "delay_m": 216.00675940265813,
+     "severity": 0.7632025309348772,
+     "wheel": null
+    },
+    "damaged grousers": {
+     "detected": 0.0,
+     "auc": 0.638783907447318,
+     "delay_s": null,
+     "delay_m": null,
+     "severity": null,
+     "wheel": null
+    },
+    "seized suspension": {
+     "detected": 0.7916666666666666,
+     "auc": 0.9175965900383142,
+     "delay_s": 270.0,
+     "delay_m": 167.71505071933146,
+     "severity": 0.78343351329384,
+     "wheel": null
+    },
+    "encoder dropout": {
+     "detected": 1.0,
+     "auc": 0.9886357147988506,
+     "delay_s": 54.5,
+     "delay_m": 21.20137844804303,
+     "severity": 0.8026854455103976,
+     "wheel": null
+    }
+   }
+  },
+  "motor-model residuals": {
+   "false_per_km": 0.345327255470409,
+   "faults": {
+    "bearing friction": {
+     "detected": 0.20833333333333334,
+     "auc": 0.7901704465996168,
+     "delay_s": 717.0,
+     "delay_m": 361.03493039806085,
+     "severity": 0.771445420741247,
+     "wheel": 0.6
+    },
+    "magnet loss": {
+     "detected": 1.0,
+     "auc": 0.9907829376197318,
+     "delay_s": 48.0,
+     "delay_m": 20.83696258201344,
+     "severity": 0.04095311053258546,
+     "wheel": 1.0
+    },
+    "winding resistance": {
+     "detected": 1.0,
+     "auc": 0.969923430914751,
+     "delay_s": 111.5,
+     "delay_m": 52.52010540500149,
+     "severity": 0.1013060933702512,
+     "wheel": 1.0
+    },
+    "stuck wheel": {
+     "detected": 1.0,
+     "auc": 0.9999431597222221,
+     "delay_s": 0.0,
+     "delay_m": 0.0,
+     "severity": 0.7461053293128602,
+     "wheel": 1.0
+    },
+    "damaged grousers": {
+     "detected": 0.08333333333333333,
+     "auc": 0.49219954741379307,
+     "delay_s": 626.0,
+     "delay_m": 338.360051774806,
+     "severity": 0.8285862633420402,
+     "wheel": 0.5
+    },
+    "seized suspension": {
+     "detected": 0.5,
+     "auc": 0.5387543157327587,
+     "delay_s": 443.5,
+     "delay_m": 178.17802747019914,
+     "severity": 0.8240545205220093,
+     "wheel": null
+    },
+    "encoder dropout": {
+     "detected": 1.0,
+     "auc": 0.9998730723180077,
+     "delay_s": 0.0,
+     "delay_m": 0.0,
+     "severity": 0.8026854455103976,
+     "wheel": 1.0
+    }
+   }
+  },
+  "cross-wheel network": {
+   "false_per_km": 0.21975370802662392,
+   "faults": {
+    "bearing friction": {
+     "detected": 1.0,
+     "auc": 0.9093196012931034,
+     "delay_s": 473.0,
+     "delay_m": 211.73692087301868,
+     "severity": 0.3962786636936472,
+     "wheel": 0.9583333333333334
+    },
+    "magnet loss": {
+     "detected": 1.0,
+     "auc": 0.9629917373084291,
+     "delay_s": 177.0,
+     "delay_m": 82.31892059990821,
+     "severity": 0.14926300261789704,
+     "wheel": 1.0
+    },
+    "winding resistance": {
+     "detected": 1.0,
+     "auc": 0.9076674389367815,
+     "delay_s": 399.5,
+     "delay_m": 170.83690311160433,
+     "severity": 0.3398825620622767,
+     "wheel": 1.0
+    },
+    "stuck wheel": {
+     "detected": 1.0,
+     "auc": 0.9999999796455938,
+     "delay_s": 0.0,
+     "delay_m": 0.0,
+     "severity": 0.7461053293128602,
+     "wheel": 1.0
+    },
+    "damaged grousers": {
+     "detected": 0.9583333333333334,
+     "auc": 0.9776637380268199,
+     "delay_s": 112.0,
+     "delay_m": 73.57059285576932,
+     "severity": 0.8693000761000784,
+     "wheel": 1.0
+    },
+    "seized suspension": {
+     "detected": 0.7083333333333334,
+     "auc": 0.6104882998084291,
+     "delay_s": 393.0,
+     "delay_m": 189.0764008220045,
+     "severity": 0.8057572064439045,
+     "wheel": null
+    },
+    "encoder dropout": {
+     "detected": 1.0,
+     "auc": 0.99985983177682,
+     "delay_s": 2.0,
+     "delay_m": 0.5166102858020878,
+     "severity": 0.8026854455103976,
+     "wheel": 1.0
+    }
+   }
+  }
+ },
+ "healthy_test_km": 31.853842480564314,
+ "confusion": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.8333333333333334,
+   0.16666666666666666,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "faults": [
+  "bearing friction",
+  "magnet loss",
+  "winding resistance",
+  "stuck wheel",
+  "damaged grousers",
+  "seized suspension",
+  "encoder dropout"
+ ],
+ "type_accuracy": 0.9761904761904762,
+ "prognosis": {
+  "0.3": {
+   "median_abs": 0.3517714375296627,
+   "p90_abs": 0.7977059654909255
+  },
+  "0.4": {
+   "median_abs": 0.12166864807276605,
+   "p90_abs": 0.6016254605857997
+  },
+  "0.5": {
+   "median_abs": 0.0978391825380938,
+   "p90_abs": 0.27775480795092766
+  },
+  "0.6": {
+   "median_abs": 0.17034615842044548,
+   "p90_abs": 0.45115271460038925
+  },
+  "0.7": {
+   "median_abs": 0.09363933409362152,
+   "p90_abs": 0.24148400804865203
+  },
+  "0.8": {
+   "median_abs": 0.11506192034102114,
+   "p90_abs": 0.28355098310909965
+  }
+ }
+}
