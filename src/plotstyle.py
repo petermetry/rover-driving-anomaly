@@ -57,3 +57,28 @@ def noaxis(ax):
     ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
+
+
+def movie(path, fig, draw, n, fps=12, colors=96, dither="none", hold=1.5, width=None):
+    """Call draw(i) for i = 0..n-1 and write the frames to an animated GIF with ffmpeg; the last frame stays for `hold` seconds."""
+    import subprocess
+
+    fig.savefig(
+        "/dev/null", format="png", bbox_inches=None
+    )  # settle the layout once, then freeze it
+    fig.set_layout_engine("none")
+    pipe = None
+    for i in range(n):
+        draw(i)
+        fig.canvas.draw()
+        a = memoryview(fig.canvas.buffer_rgba())
+        if pipe is None:
+            h, w = a.shape[:2]
+            scale = f"scale={width}:-1:flags=lanczos," if width else ""
+            vf = f"{scale}tpad=stop_mode=clone:stop_duration={hold},split[a][b];[a]palettegen=max_colors={colors}:stats_mode=full[p];[b][p]paletteuse=dither={dither}:diff_mode=rectangle"
+            cmd = f"ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgba -s {w}x{h} -r {fps} -i -".split()
+            pipe = subprocess.Popen(cmd + ["-filter_complex", vf, path], stdin=subprocess.PIPE)
+        pipe.stdin.write(a)
+    pipe.stdin.close()
+    if pipe.wait():
+        raise RuntimeError("ffmpeg failed")
