@@ -49,5 +49,3 @@ python animate.py   # drive.gif; needs ffmpeg
 ## Limits
 
 Rover, terrain and faults come from one simulator, so the numbers compare methods and do not predict performance on a real rover. Only single faults are simulated.
-
-The topic is one of the open challenges listed in the SPRING Lab lecture of the course Space Robotic Systems, Sapienza University of Rome.
