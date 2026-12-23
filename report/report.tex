@@ -7,6 +7,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[colorlinks,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\emergencystretch=2em
 \graphicspath{{../figures/}{figures/}}
 \setlength{\bibsep}{2pt}
 \renewcommand{\bibfont}{\small}
@@ -35,6 +37,11 @@ Seven faults act on the physics and not on the signals: growing bearing friction
 \section{Detectors}
 \paragraph{Cross-wheel network.} On any terrain the four wheels work under related conditions, so three wheels say a lot about the fourth. A causal convolutional network with 32 channels and a memory of \SI{1.4}{s} receives the signals of the other three wheels, the speed of the wheel itself and the body motion. It predicts mean and variance of the current, voltage and relative speed of the wheel, and of the suspension angle. The rover is mirrored so that one network serves all four wheels. The score is the normalised prediction error.
 
+Fig.~\ref{fig:pred} shows the idea on one wheel. The current changes all the time with slope and sand. The other three wheels feel the same slope, and from them the network predicts a band that contains 96\,\% of the measurements of a healthy wheel. With a worn bearing the same drive gives a current that would pass as normal on its own, but only 6\,\% of it is inside the band.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{prediction}
+\caption{(a) Slope of the ground, with patches of sand. (b,\,c) Measured current of the front-right wheel and the band of two standard deviations that the network predicts from the other wheels, for the healthy rover and with a worn bearing.}\label{fig:pred}\end{figure}
+
 \paragraph{Motor equations.} With healthy constants the voltage must satisfy $V=R\,i+k\,\omega$. The features are the residual of this equation and the difference in current and speed between a wheel and the median of the four.
 
 \paragraph{General-purpose detectors.} An isolation forest~\cite{liu2008} and a dense autoencoder on means and standard deviations of all channels per second, and a limit on the largest current.
@@ -57,6 +64,11 @@ The general-purpose detectors suffer from terrain. They learn what a normal seco
 The seized suspension is the weak point of the network. It is found in 71\,\% of the cases, and the score separates faulty from healthy seconds only slightly better than chance (area under the curve 0.61). The suspension has to be twisted by the ground before a seizure shows at all.
 
 \paragraph{Which fault?} A logistic regression on the residuals, trained on 12 other simulations per fault, names the type of fault correctly in 97.6\,\% of cases. The only confusion is between damaged grousers and the seized suspension. This step does need labelled faults, unlike the detection.
+
+Fig.~\ref{fig:fp} shows why it works. Lost magnet strength appears mostly in the voltage, bearing friction in the current, an encoder dropout in the speed. The seized suspension is unusual, because its residual becomes smaller than in healthy driving: a joint that does not move is easy to predict. The score of the network only looks for residuals that are too large, which explains part of its weak result on this fault.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fingerprints}
+\caption{Typical size of the residuals for each wheel and signal, relative to healthy driving. All faults are in the front-right wheel, except for the seized suspension.}\label{fig:fp}\end{figure}
 
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{prognosis}
 \caption{(a) Friction estimated from the network's current residual, as a fraction of the limit. (b) Error of the predicted time at which the limit is reached.}\label{fig:prog}\end{figure}
